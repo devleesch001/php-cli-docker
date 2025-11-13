@@ -1,0 +1,17 @@
+#!/bin/bash                                                                                                                                                                                             98%  
+set -e
+
+# --- Configuration ---
+PHP_VERSION="${PHP_VERSION:-8.4}"
+
+echo "Using php:${PHP_VERSION} docker image"
+
+# --- Exécution du conteneur ---
+exec docker run \
+    --rm -ti \
+    --network host \
+    -v "$(realpath ~):$(realpath ~)" \
+    -e HOME="$(realpath ~)" \
+    --user "$(id -u):$(id -g)" \
+    --workdir "$(pwd)" \
+    php:${PHP_VERSION} php "$@"
